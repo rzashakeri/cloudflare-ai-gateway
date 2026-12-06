@@ -1,0 +1,17 @@
+# Copy this file to .dev.vars for local development and fill in your own keys.
+# NEVER commit .dev.vars — it is gitignored. Every key below is optional
+# except GATEWAY_KEY. Keys set here are for local dev only; in production
+# set them with `wrangler secret put <NAME>` or in the Cloudflare dashboard.
+#
+# GATEWAY_KEY is your gateway password. Clients send it as:
+#   Authorization: Bearer <GATEWAY_KEY>
+# There is no default. Pick a long random value.
+GATEWAY_KEY=
+
+# Provider keys (BYOK — each is optional, add only the providers you use)
+OPENAI_API_KEY=
+ANTHROPIC_API_KEY=
+GEMINI_API_KEY=
+OPENROUTER_API_KEY=
+GROQ_API_KEY=
+DEEPSEEK_API_KEY=
