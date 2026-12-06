@@ -1,58 +1,28 @@
 {
-  "cloudflare": {
-    "bindings": [
-      {
-        "description": "Your gateway password. Clients send it as `Authorization: Bearer <GATEWAY_KEY>`. Pick a long random value \u2014 there is no default, the gateway refuses requests without it.",
-        "name": "GATEWAY_KEY",
-        "type": "secret"
-      },
-      {
-        "description": "OpenAI API key (optional). Only needed if you want to route to OpenAI models.",
-        "name": "OPENAI_API_KEY",
-        "type": "secret"
-      },
-      {
-        "description": "Anthropic API key (optional). Only needed if you want to route to Claude models.",
-        "name": "ANTHROPIC_API_KEY",
-        "type": "secret"
-      },
-      {
-        "description": "Google Gemini API key (optional). Only needed if you want to route to Gemini models.",
-        "name": "GEMINI_API_KEY",
-        "type": "secret"
-      },
-      {
-        "description": "OpenRouter API key (optional). Only needed if you want to route via OpenRouter.",
-        "name": "OPENROUTER_API_KEY",
-        "type": "secret"
-      },
-      {
-        "description": "Groq API key (optional). Only needed if you want to route to Groq models.",
-        "name": "GROQ_API_KEY",
-        "type": "secret"
-      },
-      {
-        "description": "DeepSeek API key (optional). Only needed if you want to route to DeepSeek models.",
-        "name": "DEEPSEEK_API_KEY",
-        "type": "secret"
-      }
-    ],
-    "label": "Cloudflare AI Gateway"
-  },
-  "description": "Cloudflare-native AI gateway: one OpenAI-compatible endpoint routing to multiple LLM providers, with fallback. Self-deployable on your own Cloudflare account. BYOK \u2014 no central server.",
-  "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261201.1",
-    "typescript": "^5.9.2",
-    "wrangler": "^4.40.0"
-  },
-  "license": "MIT",
-  "name": "cloudflare-ai-gateway",
-  "private": false,
-  "scripts": {
-    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
-    "dev": "wrangler dev --local",
-    "typecheck": "tsc --noEmit"
-  },
-  "type": "module",
-  "version": "0.1.0"
+    "cloudflare": {
+        "bindings": [
+            {
+                "description": "Your gateway password. Clients send it as `Authorization: Bearer <GATEWAY_KEY>`. Pick a long random value \u2014 there is no default, the gateway refuses requests without it. Provider API keys are NOT entered here: add them after deploy, in the gateway's own dashboard (open the Worker URL, enter this key, use the 'Save a provider key' form) or with `wrangler secret put`.",
+                "name": "GATEWAY_KEY",
+                "type": "secret"
+            }
+        ],
+        "label": "Cloudflare AI Gateway"
+    },
+    "description": "Cloudflare-native AI gateway: one OpenAI-compatible endpoint routing to multiple LLM providers, with fallback. Self-deployable on your own Cloudflare account. BYOK \u2014 no central server.",
+    "devDependencies": {
+        "@cloudflare/workers-types": "^5.20261201.1",
+        "typescript": "^5.9.2",
+        "wrangler": "^4.40.0"
+    },
+    "license": "MIT",
+    "name": "cloudflare-ai-gateway",
+    "private": false,
+    "scripts": {
+        "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+        "dev": "wrangler dev --local",
+        "typecheck": "tsc --noEmit"
+    },
+    "type": "module",
+    "version": "0.1.1"
 }

@@ -16,8 +16,8 @@ Deploy a working gateway on **my own** Cloudflare account, then prove it works a
 
 2. **Ask me before doing anything that needs my input:**
    - Worker name (default: `cloudflare-ai-gateway`).
-   - Which provider API keys I want to set now: OpenAI, Anthropic, Gemini, OpenRouter, Groq, DeepSeek. Cloudflare Workers AI needs no key.
    - My `GATEWAY_KEY` — a long random password I choose. If I do not have one, generate a strong random one and show it to me once so I can save it. Never invent a weak default and never reuse a key from another project.
+   - Which provider API keys I want to set now, if any: OpenAI, Anthropic, Gemini, OpenRouter, Groq, DeepSeek. These are OPTIONAL at deploy time — if I skip them, deploy with only `GATEWAY_KEY` and tell me I can add provider keys later in the gateway's own dashboard (open the Worker URL, enter `GATEWAY_KEY`, use "Save a provider key"). Cloudflare Workers AI needs no key and works as a built-in fallback.
 
 3. **Log in to Cloudflare with Wrangler:** run `npx wrangler login`.
    - This opens a browser for me to approve. Stop and wait for me if it needs my browser — do not try to bypass the login, do not ask me for a Cloudflare password, API token, or MFA code in chat.
@@ -41,7 +41,7 @@ Deploy a working gateway on **my own** Cloudflare account, then prove it works a
 7. **Verify and report:**
    - `curl https://<worker-name>.<my-account>.workers.dev/health` — expect `{"status":"ok",...}`.
    - `curl https://<worker-name>.<my-account>.workers.dev/v1/models -H "Authorization: Bearer <GATEWAY_KEY>"` — expect a JSON list of models from the providers I configured.
-   - If `/v1/models` returns `503 provider_not_configured`, tell me plainly which provider keys are still missing and stop — do not invent a key.
+   - If `/v1/models` lists only Workers AI models, that is expected when I skipped provider keys — tell me plainly I can add them later in the gateway dashboard. Do not invent a key.
    - Report the deployed URL, which providers are configured, and the exact `ANTHROPIC_BASE_URL` / base-URL lines I need for Claude Code and Cursor. Do not report any secret value.
 
 ## Rules — do not break these

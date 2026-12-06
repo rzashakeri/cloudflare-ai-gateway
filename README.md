@@ -14,32 +14,23 @@ Three steps, under five minutes, no terminal needed:
 
 1. **Connect GitHub** — Cloudflare forks this repo into your account.
 2. **Connect Cloudflare** — pick your account. KV, D1, and the Durable Object are provisioned automatically from `wrangler.jsonc`.
-3. **Click Deploy** — then set your secrets (see below). Your gateway is live at `https://cloudflare-ai-gateway.<your-account>.workers.dev`.
+3. **Click Deploy** — the Deploy form asks for only one secret, `GATEWAY_KEY`. Your gateway is live at `https://cloudflare-ai-gateway.<your-account>.workers.dev`.
 
-### Secrets
+### Secrets — only one at Deploy time
 
-Set at least `GATEWAY_KEY` (your gateway password — clients send it as `Authorization: Bearer <GATEWAY_KEY>`; there is no default) and the provider keys you actually use. Every provider key is optional.
-
-| Secret | Provider |
+| Secret | When |
 | --- | --- |
-| `GATEWAY_KEY` | **Required.** Your gateway password. |
-| `OPENAI_API_KEY` | OpenAI |
-| `ANTHROPIC_API_KEY` | Anthropic (Claude) |
-| `GEMINI_API_KEY` | Google Gemini |
-| `OPENROUTER_API_KEY` | OpenRouter |
-| `GROQ_API_KEY` | Groq |
-| `DEEPSEEK_API_KEY` | DeepSeek |
+| `GATEWAY_KEY` | **Required at Deploy.** Your gateway password — clients send it as `Authorization: Bearer <GATEWAY_KEY>`; there is no default. |
 
-Cloudflare Workers AI needs no key — it is bound to your own account and works as a built-in fallback.
+Provider API keys are **not** entered at Deploy time, on purpose — the Deploy form would otherwise block you until every provider has a key. Add them **after** deploy, in the gateway's own admin dashboard:
 
-Set them with Wrangler:
+1. Open your Worker URL (`https://cloudflare-ai-gateway.<your-account>.workers.dev`).
+2. Enter your `GATEWAY_KEY` in the "Gateway key" field.
+3. Use **Save a provider key** to add only the providers you use: OpenAI (`OPENAI_API_KEY`), Anthropic (`ANTHROPIC_API_KEY`), Gemini (`GEMINI_API_KEY`), OpenRouter (`OPENROUTER_API_KEY`), Groq (`GROQ_API_KEY`), DeepSeek (`DEEPSEEK_API_KEY`).
 
-```bash
-npx wrangler secret put GATEWAY_KEY
-npx wrangler secret put OPENAI_API_KEY
-```
+Cloudflare Workers AI needs no key — it is bound to your own account and works as a built-in fallback, so the gateway works even with zero provider keys added.
 
-Or in the dashboard: Workers & Pages → your Worker → Settings → Variables and Secrets. You can also save a provider key from the gateway's own dashboard page (it is stored in your own KV namespace; a Worker secret always wins over a dashboard-saved key).
+You can also add a provider key later with Wrangler (`npx wrangler secret put OPENAI_API_KEY`) or in the Cloudflare dashboard (Workers & Pages → your Worker → Settings → Variables and Secrets). A Worker secret always wins over a dashboard-saved key; dashboard-saved keys are stored in your own KV namespace, never sent anywhere else.
 
 ## Use it
 
@@ -97,7 +88,7 @@ All `/v1/*` and `/api/*` endpoints require `Authorization: Bearer <GATEWAY_KEY>`
 
 ## Deploy with an agent instead
 
-Prefer to let your coding agent do it? Copy the prompt in [`PROMPT.md`](PROMPT.md) and paste it into Claude Code, Cursor, or Codex. It clones this repo, asks you for a worker name and your provider keys, runs `wrangler login`, sets the secrets, deploys, and verifies with `curl /health` and `curl /v1/models`.
+Prefer to let your coding agent do it? Copy the prompt in [`PROMPT.md`](PROMPT.md) and paste it into Claude Code, Cursor, or Codex. It clones this repo, asks you for a worker name and your `GATEWAY_KEY` (provider keys are optional at deploy time, added later in the dashboard), runs `wrangler login`, sets the secrets, deploys, and verifies with `curl /health` and `curl /v1/models`.
 
 ## What is intentionally not in v1
 
